@@ -1,0 +1,341 @@
+body {
+    background: linear-gradient(to right, #f0f2f5, #d4e0ea);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: #343a40 !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: #ffffff !important;
+}
+
+.nav-link:hover {
+    color: #17a2b8 !important;
+}
+
+.hero {
+    padding: 3.75rem 1.875rem;
+    text-align: center;
+    background-color: #ffffffcc;
+    margin: 3.125rem auto;
+    border-radius: 1rem;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.1);
+    max-width: 50rem;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 1.25rem;
+    color: #343a40;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #555;
+}
+
+.banner {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+}
+
+.btn-custom {
+    background-color: #0c0c0b;
+    color: white;
+    border: none;
+}
+
+.btn-custom:hover {
+    background-color: #a7a4a3;
+}
+
+.signup-card {
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 .5rem 2rem rgba(44, 62, 80, 0.10);
+    background: #fff6;
+    backdrop-filter: blur(.125rem);
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #0f73e8, #31c6e3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+input.form-control {
+    border-radius: .625rem;
+    border: .0625rem solid #cfdce7;
+    box-shadow: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    background: #f7fbff;
+    font-size: 16.64px;
+}
+
+input.form-control:focus {
+    border-color: #118bee;
+    box-shadow: 0 0 0 .125rem #31c6e350;
+    background: #e5f4ff;
+}
+
+.input-icon {
+    position: relative;
+}
+
+.input-icon i.bi {
+    position: absolute;
+    left: 1.0625rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 17.6px;
+    color: #31c6e3cc;
+    pointer-events: none;
+}
+
+.input-icon input {
+    padding-left: 36.8px !important;
+}
+
+.password-group .password-toggle {
+    position: absolute;
+    right: 1.0625rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 17.6px;
+    color: #8bbbe0;
+    opacity: 0.7;
+    transition: color 0.2s;
+}
+
+.password-group .password-toggle:hover {
+    color: #0f73e8;
+    opacity: 1;
+}
+
+.btn-gradient {
+    background: linear-gradient(to right, #0f73e8, #31c6e3, #0f73e8);
+    color: #fff;
+    border: none;
+    border-radius: .5625rem;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-gradient:hover,
+.btn-gradient:focus {
+    background: linear-gradient(to right, #31c6e3, #0f73e8, #31c6e3);
+    box-shadow: 0 .125rem 1.25rem #118bee33;
+    color: #fff;
+}
+
+.animate-fadein {
+    animation: fade-in-up 0.8s cubic-bezier(.39, .575, .565, 1.000);
+}
+
+@keyframes fade-in-up {
+    0% {
+        opacity: 0;
+        transform: translateY(2.5rem);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 36rem) {
+    .signup-card {
+        padding: 16px;
+    }
+
+    .card-body {
+        padding: 20px !important;
+    }
+
+    h2 {
+        font-size: 22.4px !important;
+    }
+}
+
+/* About Yourself (textarea) Floating Label Icon */
+.input-icon textarea.form-control {
+    border-radius: .625rem;
+    border: .0625rem solid #cfdce7;
+    background: #f7fbff;
+    font-size: 16.64px;
+    padding-left: 36.8px !important;
+    min-height: 6.25rem;
+    resize: vertical;
+}
+
+.input-icon textarea.form-control:focus {
+    border-color: #118bee;
+    box-shadow: 0 0 0 .125rem #31c6e350;
+    background: #e5f4ff;
+}
+
+/* Adjust floating label for textarea icon */
+.input-icon textarea+label i.bi {
+    top: 25.6px;
+    /* Adjust icon vertical alignment for textarea */
+}
+
+.btn-outline-secondary {
+    background: #d9534f;
+    /* Bootstrap red shade */
+    border: .0938rem solid #d9534f;
+    color: #fff;
+    border-radius: .5625rem;
+    transition: background 0.2s, color 0.2s;
+}
+
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: #c9302c;
+    /* A darker red for hover */
+    border-color: #c9302c;
+    color: #fff;
+}
+
+.form-check-input:checked {
+    background-color: #0f73e8;
+    border-color: #0f73e8;
+    border-radius: .625rem;
+}
+
+.form-check-label a {
+    color: #0f73e8;
+    text-decoration: underline;
+}
+
+#login .container #login-row #login-column #login-box {
+    margin-top: 20px;
+    max-width: 600px;
+    height: 320px;
+    border: 1px solid #9C9C9C;
+    background-color: white;
+}
+
+.login-container {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.form-title {
+    font-weight: bold;
+    color: #2575fc;
+    margin-bottom: 25px;
+}
+
+.form-control {
+    border-radius: 10px;
+}
+
+.btn-custom {
+    background-color: #2575fc;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.btn-custom:hover {
+    background-color: #1a5ed9;
+}
+
+.text-small {
+    font-size: 0.9rem;
+}
+
+/* sidebar Style */
+
+@media only screen and (max-width: 600px) {
+    .sidebar {
+        display: none;
+        width: 80%;
+        background: white;
+        height: 100vh;
+        position: fixed;
+        padding-top: 20px;
+    }
+
+    .content {
+        margin-left: 0%;
+    }
+}
+
+/* Sidebar Style */
+.sidebar {
+    width: 20%;
+    background: white;
+    height: 100vh;
+    position: fixed;
+    padding-top: 45px;
+    
+}
+
+.sidebar a {
+    display: block;
+    width: 100%;
+    padding: 10px 25px;
+    text-decoration: none;
+    color: grey;
+}
+
+.sidebar a:hover {
+    background: #e2e2e2;
+}
+
+.sidebar .divider {
+    height: 2px;
+    width: 100%;
+    background: #e2e2e2;
+    margin-top: 10px;
+}
+
+.sidebar .crossBtn {
+    position: absolute;
+    top: 0;
+    right: 35px;
+    font-size: 36px;
+    cursor: pointer;
+}
+
+/* Content Style */
+.content {
+    margin-left: 23%;
+}
+
+.content.shrink {
+    margin-left: 0;
+}
+
+.sidebar.active {
+    left: -260px;
+}
+
+/* This is Search bar style */
+.search-container{
+    position: relative;
+}
+
+.search-result{
+    position: absolute;
+    background: white;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid gray;
+}

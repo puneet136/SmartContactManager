@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="~{base::Layout(~{::div})}">
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card signup-card shadow rounded-4 animate-fadein">
+            <div class="card-body px-4 py-5">
+                <div th:if = "${session.message}" th:classappend="${session.message.type}" role="alert">
+                    <p th:text = " ${session.message.content}"></p>
+                </div>
+                <h2 class="text-center mb-3 gradient-text">Create Your Account</h2>
+
+
+                <form novalidate method="post" th:action="@{/do_register}" autocomplete="off" th:object="${user}">
+
+                    <div class="form-floating mb-3 input-icon">
+                        <input type="text" id="fullName" name="name" class="form-control"
+                        th:classappend="${#fields.hasErrors('name') ? 'is-invalid' : ''}"
+                        placeholder=" " required
+                        th:field="*{name}" />
+                        <label for="fullName"><i class="bi bi-person"></i> Full Name</label>
+                        <div class="invalid-feedback"
+                            th:if="${#fields.hasErrors('name')}"
+                            th:each="e : ${#fields.errors('name')}"
+                            th:text="${e}">
+                        </div>
+
+                    </div>
+
+                    <div class="form-floating mb-3 input-icon">
+                        <input type="email" id="email" name="email" class="form-control"
+                        th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                        placeholder=" " required
+                            th:field="*{email}" />
+                        <label for="email"><i class="bi bi-envelope"></i> Email Address</label>
+                        <div class="invalid-feedback"
+                            th:if="${#fields.hasErrors('email')}"
+                            th:each="e : ${#fields.errors('email')}"
+                            th:text="${e}">
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-floating mb-4 input-icon password-group position-relative">
+                        <input type="password" id="password" name="password" class="form-control"
+                        th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                        placeholder=" "
+                            required>
+                        <label for="password"><i class="bi bi-lock"></i> Password</label>
+                        <div class="invalid-feedback"
+                            th:if="${#fields.hasErrors('password')}"
+                            th:each="e : ${#fields.errors('password')}"
+                            th:text="${e}">
+                        </div>
+                        <span class="password-toggle" onclick="togglePassword()">
+                            <i class="bi bi-eye" id="toggle-eye"></i>
+                        </span>
+                    </div>
+
+                    <!-- About Yourself Field -->
+                    <div class="form-floating mb-4 input-icon">
+                        <textarea th:field="*{about}" id="about" name="about" class="form-control"
+                        th:classappend="${#fields.hasErrors('about')} ? 'is-invalid' : ''"
+                        placeholder=" "
+                            style="height: 100px" maxlength="500"></textarea>
+                        <label for="about"><i class="bi bi-chat-dots"></i> About Yourself</label>
+                        <div class="invalid-feedback"
+                            th:if="${#fields.hasErrors('about')}"
+                            th:each="e : ${#fields.errors('about')}"
+                            th:text="${e}">
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-2">
+                        <div class="row mt-2 g-2">
+                            <div class="col-6 d-grid">
+                                <button type="submit" class="btn btn-gradient btn-lg fw-semibold shadow-sm">Sign
+                                    Up</button>
+                            </div>
+                            <div class="col-6 d-grid">
+                                <button type="reset"
+                                    class="btn btn-outline-secondary btn-lg fw-semibold shadow-sm">Reset</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Terms & Conditions Checkbox -->
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="agreement" id="terms" value="true"
+                            required>
+                        <label class="form-check-label" for="terms">
+                            I agree to the Terms & Conditions
+                        </label>
+                    </div>
+
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('toggle-eye');
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.remove('bi-eye');
+            eyeIcon.classList.add('bi-eye-slash');
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.add('bi-eye');
+            eyeIcon.classList.remove('bi-eye-slash');
+        }
+    }
+</script>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="normal/base::Layout(~{::section})">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Contacts Page</title>
+</head>
+
+<body>
+    <section>
+        <div class="card mr-3 ml-3">
+            <div class="card-body">
+                <h1 class="text-center">Your Contacts</h1>
+
+                <div class="search-container my-3">
+                    <input onkeyup="search()"  id="search-input" type="text" class="form-control" placeholder = "Search Your Contact  ">
+                    <div class="search-input">
+                        <!-- result Goes Here -->
+                        
+                    </div>
+                </div>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c : ${contacts}">
+                            <th scope="row" th:text="'SCMUSER' + ${c.cId}"></th>
+                            <td>
+                                <a th:href="@{'/user/' + ${c.cId} + '/contact'}">
+                                    <span th:text="${c.email}"></span>
+                                </a>
+                            </td>
+                            <td>
+                                <span th:text="${c.name}"></span>
+                            </td>
+                            <td th:text="${c.phone}"></td>
+                            <td>
+                                <!-- Delete -->
+                                <a href="#" th:onclick="'deleteContact(' + ${c.cId} + ')'" class="btn btn-danger btn-sm">Delete</a>
+
+                                <!-- Update -->
+                                <form method="post" th:action="@{'/user/update-contact/' + ${c.cId}}" style="display:inline;">
+                                    <button type="submit" class="btn btn-success btn-sm">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li th:if="${currentPage != 0}" class="page-item">
+                            <a th:href="@{'/user/show-contacts/' + ${currentPage - 1}}" class="page-link">Previous</a>
+                        </li>
+
+                        <li th:each="i : ${#numbers.sequence(1, totalPages)}" class="page-item"
+                            th:classappend="${currentPage == i - 1} ? 'active'">
+                            <a th:href="@{'/user/show-contacts/' + ${i - 1}}" class="page-link" th:text="${i}">1</a>
+                        </li>
+
+                        <li th:if="${currentPage + 1 != totalPages}" class="page-item">
+                            <a th:href="@{'/user/show-contacts/' + ${currentPage + 1}}" class="page-link">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Delete Script -->
+    <script>
+        function deleteContact(cid) {
+            swal({
+                title: "Are you sure?",
+                text: "You want to delete this contact. This action cannot be undone.",
+                icon: "warning",
+                buttons: true,
+                dangerMode: true,
+            }).then((willDelete) => {
+                if (willDelete) {
+                    window.location = "/user/delete/" + cid;
+                } else {
+                    swal("Your contact is safe!");
+                }
+            });
+        }
+    </script>
+    
+    <script src="src/main/resources/static/js/script.js"></script>
+
+</body>
+
+</html>
